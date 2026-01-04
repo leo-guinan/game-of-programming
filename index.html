@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Game of Programming — CS for Humans</title>
+  <meta name="description" content="A human-first introduction to computation: games, vibes, and observable change. Live Thursdays 11–1 ET. No math. No prerequisites. No syntax anxiety." />
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --card:#111526;
+      --muted:#a9b2c7;
+      --text:#eef2ff;
+      --accent:#7c5cff;
+      --accent2:#2ee9a6;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 16px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1040px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(124,92,255,.28), transparent 60%),
+                  radial-gradient(900px 700px at 80% 0%, rgba(46,233,166,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 80px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 0 24px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .badge{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .nav{
+      display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .nav a{padding:8px 10px; border-radius:10px}
+    .nav a:hover{background:rgba(255,255,255,.04); color:var(--text)}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:54px;
+      line-height:1.02;
+      letter-spacing:-1.2px;
+    }
+    @media (max-width: 520px){
+      h1{font-size:40px}
+    }
+    .sub{
+      font-size:18px;
+      color:var(--muted);
+      margin:0 0 16px;
+      max-width: 54ch;
+    }
+    .promise{
+      border-left:4px solid rgba(124,92,255,.8);
+      padding:10px 14px;
+      margin:18px 0 0;
+      background: rgba(124,92,255,.10);
+      border-radius:12px;
+      color: #f3f0ff;
+    }
+    .ctaRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:18px;
+      align-items:center;
+    }
+    form{
+      display:flex; gap:10px; flex: 1 1 420px; flex-wrap:wrap;
+    }
+    input[type="email"]{
+      flex: 1 1 260px;
+      padding:14px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+      outline:none;
+      font-size:16px;
+    }
+    input[type="email"]::placeholder{color:rgba(169,178,199,.8)}
+    button{
+      padding:14px 16px;
+      border-radius:14px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+      color:#0b0d12;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 24px rgba(124,92,255,.20);
+    }
+    button:hover{filter:brightness(1.06)}
+    .small{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:10px;
+    }
+    .right h3{margin:0 0 10px; font-size:16px; color:var(--muted); font-weight:600}
+    .sched{
+      font-family:var(--mono);
+      background: rgba(0,0,0,.20);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+    }
+    .sched .row{
+      display:flex; justify-content:space-between; gap:10px;
+      padding:10px 8px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .sched .row:last-child{border-bottom:0}
+    .pill{
+      display:inline-block;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(46,233,166,.12);
+      border:1px solid rgba(46,233,166,.25);
+      color:#cffff0;
+      font-family:var(--mono);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      margin-top:18px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+    .kicker{
+      font-family:var(--mono);
+      color:rgba(46,233,166,.95);
+      font-size:12px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      margin:0 0 8px;
+    }
+    h2{margin:0 0 10px; font-size:26px; letter-spacing:-.4px}
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:8px 0}
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .twoCol{grid-template-columns:1fr} }
+    .weeklist{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+    }
+    .weeklist li{
+      margin:10px 0;
+      padding:12px 12px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px;
+      background: rgba(0,0,0,.18);
+      color:var(--muted);
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .num{
+      font-family:var(--mono);
+      color:#d9d1ff;
+      background: rgba(124,92,255,.16);
+      border: 1px solid rgba(124,92,255,.26);
+      padding:4px 8px;
+      border-radius:10px;
+      min-width: 34px;
+      text-align:center;
+    }
+    .faq details{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px;
+      padding:12px 14px;
+      background: rgba(0,0,0,.16);
+      margin:10px 0;
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:650;
+      color:#f4f2ff;
+    }
+    footer{
+      margin-top:36px;
+      color:rgba(169,178,199,.75);
+      font-size:13px;
+      display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top:18px;
+    }
+    .mono{font-family:var(--mono)}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge">thegameofprogramming.com</div>
+        <div class="mono" style="color:rgba(238,242,255,.9)">The Game of Programming</div>
+      </div>
+      <div class="nav">
+        <a href="#how">How it works</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="kicker">CS for Humans</div>
+        <h1>The Game of Programming</h1>
+        <p class="sub">
+          A human-first introduction to computation. Learn why code works by treating programs as games,
+          bugs as unexpected change, and time as what players notice.
+        </p>
+
+        <div class="ctaRow">
+          <!-- Swap the action URL for ConvertKit/Mailchimp/Buttondown/Formspree -->
+          <form action="https://example.com/subscribe" method="post">
+            <input name="email" type="email" required placeholder="Enter your email for reminders" />
+            <button type="submit">Get class reminders</button>
+          </form>
+        </div>
+        <div class="small">
+          No math. No prerequisites. No syntax anxiety. Unsubscribe anytime.
+        </div>
+
+        <div class="promise">
+          <strong>Promise:</strong> “You won’t learn how to code. You’ll learn why code works—and that turns out to be more powerful.”
+        </div>
+      </div>
+
+      <div class="card right" id="schedule">
+        <h3>Live stream schedule</h3>
+        <div class="sched" aria-label="Schedule">
+          <div class="row"><span><span class="pill">Thursdays</span></span><span>11:00 AM – 1:00 PM ET</span></div>
+          <div class="row"><span>Starts</span><span>Jan 8, 2026</span></div>
+          <div class="row"><span>Runs</span><span>12 weeks</span></div>
+          <div class="row"><span>Format</span><span>Play → Debug → Vibecode</span></div>
+        </div>
+        <div class="small">
+          I’ll teach you how to vibecode while understanding what you’re doing—so you don’t get trapped solving problems you shouldn’t be solving.
+        </div>
+        <div style="margin-top:12px;">
+          <a class="badge" href="#dates">Jump to all dates ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="how">
+      <div class="card">
+        <div class="kicker">Course premise</div>
+        <h2>Most people can feel software—until it breaks.</h2>
+        <p style="color:var(--muted); margin:0;">
+          This course builds computational intuition without syntax drills by treating:
+        </p>
+        <ul>
+          <li><strong>Programs</strong> as games (rules of allowed change)</li>
+          <li><strong>Bugs</strong> as unexpected change</li>
+          <li><strong>Time</strong> as what players observe</li>
+          <li><strong>Coding</strong> as freezing game rules</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="kicker">The twist</div>
+        <h2>Observer Assistants</h2>
+        <p style="color:var(--muted); margin:0;">
+          Each module has an AI assistant with a distinct “observer model” (hyper-literal, exploit-seeking, UX-obsessed…).
+        </p>
+        <ul>
+          <li>Each week includes: a design assignment, an AI co-designer prompt, and a “weird assistant” embodying the week’s bias.</li>
+          <li><strong>Final exam:</strong> identify which assistant you’re talking to by diagnosing its observability bias.</li>
+          <li>That’s the Turing test.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid" id="curriculum">
+      <div class="card">
+        <div class="kicker">What you learn</div>
+        <h2>Systems intuition, not syntax anxiety</h2>
+        <ul>
+          <li>How systems behave when information is hidden or delayed</li>
+          <li>Why latency is about <em>observability</em>, not speed</li>
+          <li>How bugs and exploits emerge from rule gaps</li>
+          <li>Why good UX feels fast even when nothing changed</li>
+          <li>How to vibecode by steering AI instead of guessing</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="kicker">Who it’s for</div>
+        <h2>Non-CS builders</h2>
+        <p style="color:var(--muted); margin:0;">
+          Creators, designers, founders, writers, PMs, researchers—anyone who uses software but doesn’t “think in code.”
+        </p>
+        <ul>
+          <li>New to programming? Perfect.</li>
+          <li>Intimidated by code? Great.</li>
+          <li>Curious how “software reality” forms? That’s the whole point.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="dates" style="margin-top:16px;">
+      <div class="kicker">All live dates</div>
+      <h2>Thursdays · 11:00 AM – 1:00 PM Eastern</h2>
+      <div class="twoCol" style="margin-top:10px; color:var(--muted);">
+        <ul class="weeklist" style="margin:0;">
+          <li><span class="num">1</span><span>Jan 8, 2026</span></li>
+          <li><span class="num">2</span><span>Jan 15, 2026</span></li>
+          <li><span class="num">3</span><span>Jan 22, 2026</span></li>
+          <li><span class="num">4</span><span>Jan 29, 2026</span></li>
+          <li><span class="num">5</span><span>Feb 5, 2026</span></li>
+          <li><span class="num">6</span><span>Feb 12, 2026</span></li>
+        </ul>
+        <ul class="weeklist" style="margin:0;">
+          <li><span class="num">7</span><span>Feb 19, 2026</span></li>
+          <li><span class="num">8</span><span>Feb 26, 2026</span></li>
+          <li><span class="num">9</span><span>Mar 5, 2026</span></li>
+          <li><span class="num">10</span><span>Mar 12, 2026</span></li>
+          <li><span class="num">11</span><span>Mar 19, 2026</span></li>
+          <li><span class="num">12</span><span>Mar 26, 2026</span></li>
+        </ul>
+      </div>
+
+      <div class="small">
+        Want an “Add to Calendar” button? Use the iCal snippet below (or I can convert it to a downloadable .ics file format you can host).
+      </div>
+
+      <pre style="white-space:pre-wrap; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.08); padding:12px; border-radius:14px; overflow:auto; color:rgba(238,242,255,.92); font-family:var(--mono); font-size:12px;">
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Game of Programming//Live Stream//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:tgop-20260108T110000@thegameofprogramming.com
+DTSTAMP:20260104T120000Z
+SUMMARY:The Game of Programming (Live)
+DTSTART;TZID=America/New_York:20260108T110000
+DTEND;TZID=America/New_York:20260108T130000
+RRULE:FREQ=WEEKLY;COUNT=12;BYDAY=TH
+DESCRIPTION:CS for Humans — Games, Vibes, and Observable Change. Live stream workshop.
+END:VEVENT
+END:VCALENDAR</pre>
+    </section>
+
+    <section class="card faq" id="faq" style="margin-top:16px;">
+      <div class="kicker">FAQ</div>
+      <h2>Common questions</h2>
+
+      <details>
+        <summary>Do I need to know how to code?</summary>
+        <p style="color:var(--muted); margin:10px 0 0;">
+          No. This is designed for non-CS thinkers. We focus on systems intuition: what changed, for whom, and why it matters.
+        </p>
+      </details>
+
+      <details>
+        <summary>Is this “no math” for real?</summary>
+        <p style="color:var(--muted); margin:10px 0 0;">
+          Yes. If you can understand games, you can understand computation.
+        </p>
+      </details>
+
+      <details>
+        <summary>What does “vibecode” mean here?</summary>
+        <p style="color:var(--muted); margin:10px 0 0;">
+          You’ll learn to steer AI coding tools with clear intent and observability checks—so you don’t wander into problems you shouldn’t be solving.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do reminders work?</summary>
+        <p style="color:var(--muted); margin:10px 0 0;">
+          Drop your email and you’ll get reminders before each Thursday session. Unsubscribe anytime.
+        </p>
+      </details>
+    </section>
+
+    <footer>
+      <div>© <span class="mono">2026</span> The Game of Programming</div>
+      <div class="mono">Games · Vibes · Observable Change</div>
+    </footer>
+  </div>
+</body>
+</html>
